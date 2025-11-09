@@ -55,9 +55,11 @@ export function MainSidebar() {
       <SidebarFooter>
         <SidebarMenu>
             <SidebarMenuItem>
-                 <SidebarMenuButton tooltip="Settings" onClick={() => alert("Navigate to Settings page")}>
-                    <Settings />
-                    <span>Settings</span>
+                 <SidebarMenuButton tooltip="Settings" asChild isActive={pathname === '/dashboard/settings'}>
+                    <Link href="/dashboard/settings">
+                        <Settings />
+                        <span>Settings</span>
+                    </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>

@@ -6,6 +6,7 @@ import { WalletConnect } from "../wallet-connect";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "../ui/dropdown-menu";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export function DashboardHeader() {
   const router = useRouter();
@@ -33,8 +34,12 @@ export function DashboardHeader() {
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>My Account</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => alert("Navigate to Profile page")}>Profile</DropdownMenuItem>
-            <DropdownMenuItem onClick={() => alert("Navigate to Settings page")}>Settings</DropdownMenuItem>
+            <DropdownMenuItem asChild>
+                <Link href="/dashboard/profile">Profile</Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+                <Link href="/dashboard/settings">Settings</Link>
+            </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout}>Log out</DropdownMenuItem>
           </DropdownMenuContent>

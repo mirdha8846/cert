@@ -3,7 +3,14 @@
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts"
 import { mintsByMonth } from "@/lib/mock-data"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../ui/card"
-import { ChartTooltipContent } from "../ui/chart"
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "../ui/chart"
+
+const chartConfig = {
+  total: {
+    label: "Mints",
+    color: "hsl(var(--primary))",
+  },
+} satisfies ChartConfig
 
 export function MintsChart() {
   return (
@@ -13,8 +20,8 @@ export function MintsChart() {
         <CardDescription>Last 7 months</CardDescription>
       </CardHeader>
       <CardContent>
-        <ResponsiveContainer width="100%" height={350}>
-          <BarChart data={mintsByMonth}>
+        <ChartContainer config={chartConfig} className="h-[350px] w-full">
+          <BarChart accessibilityLayer data={mintsByMonth}>
             <XAxis
               dataKey="month"
               stroke="#888888"
@@ -29,13 +36,13 @@ export function MintsChart() {
               axisLine={false}
               tickFormatter={(value) => `${value}`}
             />
-             <Tooltip
+             <ChartTooltip
                 cursor={false}
                 content={<ChartTooltipContent indicator="dot" />}
             />
-            <Bar dataKey="total" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="total" fill="var(--color-total)" radius={[4, 4, 0, 0]} />
           </BarChart>
-        </ResponsiveContainer>
+        </ChartContainer>
       </CardContent>
     </Card>
   )

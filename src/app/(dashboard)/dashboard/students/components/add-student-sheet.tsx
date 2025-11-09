@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -68,9 +69,14 @@ export function AddStudentSheet({ student, open, onOpenChange }: AddStudentSheet
         details: student.details,
       });
     } else {
-        form.reset();
+        form.reset({
+            name: '',
+            rollNumber: '',
+            semester: 1,
+            details: '{\n  "subjects": {\n    "Subject 1": "A",\n    "Subject 2": "B+"\n  },\n  "gpa": 3.8\n}',
+        });
     }
-  }, [student, form]);
+  }, [student, form, open]);
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     toast({
@@ -105,7 +111,7 @@ export function AddStudentSheet({ student, open, onOpenChange }: AddStudentSheet
       toast({
         variant: 'default',
         title: "NFT Minted Successfully!",
-        description: `Credential for ${values.name} is now on the blockchain.`,
+        description: `Credential for ${student?.name || values.name} is now on the blockchain.`,
       });
       if (onOpenChange) onOpenChange(false);
     }, 2000);
@@ -114,11 +120,6 @@ export function AddStudentSheet({ student, open, onOpenChange }: AddStudentSheet
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-        {!isEditMode && (
-            <Button onClick={() => onOpenChange?.(true)}>
-                <PlusCircle className="mr-2 h-4 w-4" /> Add Student
-            </Button>
-        )}
       <SheetContent className="sm:max-w-lg">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="flex h-full flex-col">

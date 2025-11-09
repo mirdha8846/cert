@@ -1,6 +1,7 @@
+
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   SidebarHeader,
   SidebarMenu,
@@ -10,17 +11,23 @@ import {
   SidebarFooter,
 } from "@/components/ui/sidebar";
 import { Logo } from "../logo";
-import { Button } from "../ui/button";
 import { LayoutDashboard, GraduationCap, LogOut, Settings } from "lucide-react";
 import Link from "next/link";
 
 export function MainSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
 
   const menuItems = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/dashboard/students", label: "Students", icon: GraduationCap },
   ];
+
+  const handleLogout = () => {
+    // In a real app, you'd handle Firebase logout here
+    console.log("Logging out...");
+    router.push('/');
+  }
 
   return (
     <>
@@ -48,17 +55,15 @@ export function MainSidebar() {
       <SidebarFooter>
         <SidebarMenu>
             <SidebarMenuItem>
-                 <SidebarMenuButton tooltip="Settings">
+                 <SidebarMenuButton tooltip="Settings" onClick={() => alert("Navigate to Settings page")}>
                     <Settings />
                     <span>Settings</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip="Log Out">
-                    <Link href="/">
-                        <LogOut />
-                        <span>Log Out</span>
-                    </Link>
+                <SidebarMenuButton tooltip="Log Out" onClick={handleLogout}>
+                    <LogOut />
+                    <span>Log Out</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
         </SidebarMenu>

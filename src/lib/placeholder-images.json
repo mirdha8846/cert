@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "Abstract representation of blockchain and credentials",
+      "imageUrl": "https://images.unsplash.com/photo-1644190022446-04b99df7259a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGJsb2NrY2hhaW58ZW58MHx8fHwxNzYyNzA5NzQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract blockchain"
+    }
+  ]
 }
